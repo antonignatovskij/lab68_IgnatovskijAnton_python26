@@ -1,8 +1,9 @@
 from django.contrib import admin
-from webapp.models import Article, Comment, Like
+from webapp.models import Article, Comment, Like, CommentLike
 
 admin.site.register(Comment)
 admin.site.register(Like)
+admin.site.register(CommentLike)
 
 
 @admin.register(Article)

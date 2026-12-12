@@ -4,3 +4,4 @@ from .comment import Comment
 from .status import Status
 from .tag import Tag
 from .like import Like
+from .comment_like import CommentLike
