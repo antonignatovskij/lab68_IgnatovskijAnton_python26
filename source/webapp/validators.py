@@ -17,3 +17,12 @@ class MinLengthValidator(BaseValidator):
 
     def compare(self, a, b):
         return a < b
+
+
+@deconstructible
+class MinValueValidator(BaseValidator):
+    message = 'Невозможно установить отрицательное количество лайков'
+    code = 'less_than_zero'
+
+    def compare(self, a, b=0):
+        return a < b

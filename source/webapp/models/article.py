@@ -1,6 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.db import models
-from webapp.validators import MinLengthValidator
+from webapp.validators import MinLengthValidator, MinValueValidator
 
 
 class Article(models.Model):
@@ -14,6 +14,7 @@ class Article(models.Model):
     updated_at = models.DateTimeField(auto_now=True, verbose_name="Дата обновления")
     tags = models.ManyToManyField('webapp.Tag', related_name='articles', through='webapp.ArticleTag',
                                   through_fields=('article', 'tag'), blank=True, verbose_name='Теги')
+    like_counter = models.IntegerField(default=0, validators=[MinValueValidator(0)], null=False, blank=False, verbose_name='Колличество лайков')
 
     def __str__(self):
         return f'{self.pk} - {self.title}'

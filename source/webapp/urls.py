@@ -1,7 +1,7 @@
 from django.urls import path
 from webapp.views import IndexView, ArticleCreateView, ArticleView, ArticleUpdateView, ArticleDeleteView, \
     CommentCreateView, CommentUpdateView, CommentDeleteView
-from webapp.views.article_views import TestView
+from webapp.views.article_views import LikeView
 
 app_name = 'webapp'
 
@@ -14,5 +14,6 @@ urlpatterns = [
     path('article/<int:pk>/comment/add/', CommentCreateView.as_view(), name='comment_create'),
     path("comment/<int:pk>/update/", CommentUpdateView.as_view(), name="comment_update"),
     path("comment/<int:pk>/delete/", CommentDeleteView.as_view(), name="comment_delete"),
-    path('article/<int:pk>/test/', TestView.as_view(), name='test')
+    path('article/<int:pk>/like/add/', LikeView.as_view(), name='like_add'),
+    path('article/<int:pk>/like/delete/', LikeView.as_view(), name='like_delete'),
 ]

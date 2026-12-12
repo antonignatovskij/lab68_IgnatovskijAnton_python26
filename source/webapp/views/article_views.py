@@ -3,12 +3,13 @@ from urllib.parse import urlencode
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.db.models import Q
 from django.http import JsonResponse
+from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
 from django.views import View
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
 from webapp.forms import ArticleForm, SimpleSearchForm
-from webapp.models import Article
+from webapp.models import Article, Like
 
 
 class IndexView(ListView):
@@ -92,10 +93,18 @@ class ArticleDeleteView(PermissionRequiredMixin, DeleteView):
     permission_required = 'webapp.delete_article'
 
 
-class TestView(View):
-    def get(self, request, *args, **kwargs):
-        print(args)
-        print(kwargs)
-        print(self.request.user)
-        return JsonResponse({'test': 123, 'qwe': 'Text'})
+class LikeView(LoginRequiredMixin, View):
+    def post(self, request, *args, **kwargs):
+        _article = get_object_or_404(Article, pk=kwargs['pk'])
+        Like.objects.create(author=request.user, article=_article)
+        _article.like_counter += 1
+        _article.save()
+        return JsonResponse({'like_counter': _article.like_counter})
 
+    def delete(self, request, *args, **kwargs):
+        _article = get_object_or_404(Article, pk=kwargs['pk'])
+        _like = Like.objects.filter(author=request.user, article=_article)
+        _like.delete()
+        _article.like_counter -= 1
+        _article.save()
+        return JsonResponse({'like_counter': _article.like_counter})

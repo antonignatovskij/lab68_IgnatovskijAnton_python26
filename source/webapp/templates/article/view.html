@@ -25,6 +25,15 @@
                    href="{% url 'webapp:article_delete' article.pk %}"
                    class="btn-solid theme-danger">Удалить</a>
                 {% endif %}
+                <a role="button"
+                               {% if request.user.is_authenticated %}
+                                   href="{% url 'webapp:like_add' article.pk %}"
+                               {% else %}
+                                   href="{% url 'accounts:login' %}?next={{ request.get_full_path|urlencode:'' }}"
+                               {% endif %}
+                               class="btn-solid theme-danger button_press"
+                               data-liked="{% for like in article.likes.all %}{% if like.author_id == request.user.pk %}true{% endif %}{% endfor %}"><i class="bi bi-hand-thumbs-up"></i><span class="like-count">{{ article.like_counter }}</span></a>
+
             </div>
         </div>
     </div>
