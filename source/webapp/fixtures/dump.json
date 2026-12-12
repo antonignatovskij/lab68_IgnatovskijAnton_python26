@@ -6,9 +6,12 @@
     "title": "Title 2",
     "content": "Content 2",
     "status": null,
-    "author": 1,
+    "author": [
+      "admin"
+    ],
     "created_at": "2026-10-16T14:23:23.526Z",
-    "updated_at": "2026-10-16T14:23:23.526Z"
+    "updated_at": "2026-10-16T14:23:23.526Z",
+    "like_counter": 0
   }
 },
 {
@@ -18,9 +21,12 @@
     "title": "Title 3",
     "content": "qwe qwe qwe",
     "status": null,
-    "author": 1,
+    "author": [
+      "admin"
+    ],
     "created_at": "2026-10-16T14:26:22.710Z",
-    "updated_at": "2026-10-16T14:26:22.710Z"
+    "updated_at": "2026-10-16T14:26:22.710Z",
+    "like_counter": 1
   }
 },
 {
@@ -30,9 +36,12 @@
     "title": "New Title 1",
     "content": "Content 1",
     "status": null,
-    "author": 1,
+    "author": [
+      "admin"
+    ],
     "created_at": "2026-10-16T14:36:06.699Z",
-    "updated_at": "2026-10-16T14:36:06.699Z"
+    "updated_at": "2026-10-16T14:36:06.699Z",
+    "like_counter": 0
   }
 },
 {
@@ -42,9 +51,12 @@
     "title": "qwe",
     "content": "qwe",
     "status": null,
-    "author": 1,
+    "author": [
+      "admin"
+    ],
     "created_at": "2026-10-16T14:43:43.659Z",
-    "updated_at": "2026-10-16T14:43:43.659Z"
+    "updated_at": "2026-10-16T14:43:43.659Z",
+    "like_counter": 0
   }
 },
 {
@@ -54,9 +66,12 @@
     "title": "qwe",
     "content": "qwe",
     "status": null,
-    "author": 1,
+    "author": [
+      "admin"
+    ],
     "created_at": "2026-10-16T15:07:33.312Z",
-    "updated_at": "2026-10-16T15:07:33.312Z"
+    "updated_at": "2026-10-16T15:07:33.312Z",
+    "like_counter": 0
   }
 },
 {
@@ -66,9 +81,12 @@
     "title": "123",
     "content": "qwe",
     "status": null,
-    "author": 1,
+    "author": [
+      "admin"
+    ],
     "created_at": "2026-10-16T15:07:47.825Z",
-    "updated_at": "2026-10-16T15:07:47.825Z"
+    "updated_at": "2026-10-16T15:07:47.825Z",
+    "like_counter": 0
   }
 },
 {
@@ -78,9 +96,12 @@
     "title": "qwqweqweqweq 32",
     "content": "qw\r\neqw\r\nqewqw\r\nqew\r\nw\r\ne\r\nqwe\r\nq\r\nqew",
     "status": 1,
-    "author": 1,
+    "author": [
+      "admin"
+    ],
     "created_at": "2026-11-06T13:39:29.458Z",
-    "updated_at": "2026-11-20T14:45:10.333Z"
+    "updated_at": "2026-12-12T20:58:26.963Z",
+    "like_counter": 2
   }
 },
 {
@@ -90,9 +111,12 @@
     "title": "qweqweewrwerwer",
     "content": "qw",
     "status": null,
-    "author": 1,
+    "author": [
+      "admin"
+    ],
     "created_at": "2026-11-06T13:39:55.266Z",
-    "updated_at": "2026-11-06T13:39:55.266Z"
+    "updated_at": "2026-12-12T20:57:29.725Z",
+    "like_counter": 2
   }
 },
 {
@@ -102,9 +126,12 @@
     "title": "qweqwe qwe",
     "content": "qwea dasdas d asdasd asdasdasd",
     "status": 1,
-    "author": 3,
+    "author": [
+      "user2"
+    ],
     "created_at": "2026-11-20T15:11:30.770Z",
-    "updated_at": "2026-11-20T15:11:30.770Z"
+    "updated_at": "2026-12-12T20:38:01.544Z",
+    "like_counter": 1
   }
 },
 {
@@ -113,9 +140,12 @@
   "fields": {
     "article": 9,
     "text": "test test test test",
-    "author": 1,
+    "author": [
+      "admin"
+    ],
     "created_at": "2026-11-11T14:39:15.797Z",
-    "updated_at": "2026-11-11T14:39:15.797Z"
+    "updated_at": "2026-11-11T14:39:15.797Z",
+    "like_counter": 2
   }
 },
 {
@@ -124,9 +154,12 @@
   "fields": {
     "article": 9,
     "text": "qw qw wqe qwe qw qwe qweqwe",
-    "author": 1,
+    "author": [
+      "admin"
+    ],
     "created_at": "2026-11-11T14:42:48.341Z",
-    "updated_at": "2026-11-11T14:42:48.341Z"
+    "updated_at": "2026-11-11T14:42:48.341Z",
+    "like_counter": 2
   }
 },
 {
@@ -135,9 +168,12 @@
   "fields": {
     "article": 10,
     "text": "qweqw",
-    "author": 3,
+    "author": [
+      "user2"
+    ],
     "created_at": "2026-11-20T15:11:40.985Z",
-    "updated_at": "2026-11-20T15:11:40.985Z"
+    "updated_at": "2026-11-20T15:11:40.985Z",
+    "like_counter": 1
   }
 },
 {
@@ -147,6 +183,127 @@
     "title": "test 123",
     "created_at": "2026-11-06T13:46:19.051Z",
     "updated_at": "2026-11-06T13:46:19.051Z"
+  }
+},
+{
+  "model": "webapp.like",
+  "pk": 16,
+  "fields": {
+    "author": [
+      "admin"
+    ],
+    "article": 8
+  }
+},
+{
+  "model": "webapp.like",
+  "pk": 17,
+  "fields": {
+    "author": [
+      "admin"
+    ],
+    "article": 10
+  }
+},
+{
+  "model": "webapp.like",
+  "pk": 18,
+  "fields": {
+    "author": [
+      "admin"
+    ],
+    "article": 9
+  }
+},
+{
+  "model": "webapp.like",
+  "pk": 19,
+  "fields": {
+    "author": [
+      "anton"
+    ],
+    "article": 9
+  }
+},
+{
+  "model": "webapp.like",
+  "pk": 21,
+  "fields": {
+    "author": [
+      "anton"
+    ],
+    "article": 8
+  }
+},
+{
+  "model": "webapp.like",
+  "pk": 22,
+  "fields": {
+    "author": [
+      "anton"
+    ],
+    "article": 3
+  }
+},
+{
+  "model": "webapp.commentlike",
+  "pk": 1,
+  "fields": {
+    "author": [
+      "admin"
+    ],
+    "comment": 3
+  }
+},
+{
+  "model": "webapp.commentlike",
+  "pk": 2,
+  "fields": {
+    "author": [
+      "admin"
+    ],
+    "comment": 1
+  }
+},
+{
+  "model": "webapp.commentlike",
+  "pk": 3,
+  "fields": {
+    "author": [
+      "admin"
+    ],
+    "comment": 2
+  }
+},
+{
+  "model": "webapp.commentlike",
+  "pk": 4,
+  "fields": {
+    "author": [
+      "anton"
+    ],
+    "comment": 1
+  }
+},
+{
+  "model": "webapp.commentlike",
+  "pk": 5,
+  "fields": {
+    "author": [
+      "anton"
+    ],
+    "comment": 2
+  }
+},
+{
+  "model": "accounts.profile",
+  "pk": 1,
+  "fields": {
+    "user": [
+      "anton"
+    ],
+    "birth_date": null,
+    "avatar": ""
   }
 }
 ]

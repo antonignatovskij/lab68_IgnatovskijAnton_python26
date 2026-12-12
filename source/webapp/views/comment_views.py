@@ -1,6 +1,7 @@
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+from django.db.models import F
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
-from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.urls import reverse
 from django.views import View
 from django.views.generic import CreateView, UpdateView, DeleteView
@@ -44,17 +45,24 @@ class CommentDeleteView(PermissionRequiredMixin, DeleteView):
     
 
 class CommentLikeView(LoginRequiredMixin, View):
-    def post(self, request, *args, **kwargs):
-        _comment = get_object_or_404(Article, pk=kwargs['pk'])
-        CommentLike.objects.create(author=request.user, article=_comment)
-        _comment.like_counter += 1
-        _comment.save()
-        return JsonResponse({'like_counter': _comment.like_counter})
+    def post(self, request, pk):
+        comment = get_object_or_404(Comment, pk=pk)
+        _, created = CommentLike.objects.get_or_create(
+            comment=comment,
+            author=request.user,
+        )
+        if created:
+            Comment.objects.filter(pk=pk).update(like_counter=F('like_counter') + 1)
+        comment.refresh_from_db(fields=['like_counter'])
+        return JsonResponse({'like_counter': comment.like_counter})
 
-    def delete(self, request, *args, **kwargs):
-        _comment = get_object_or_404(Article, pk=kwargs['pk'])
-        _like = CommentLike.objects.filter(author=request.user, article=_comment)
-        _like.delete()
-        _comment.like_counter -= 1
-        _comment.save()
-        return JsonResponse({'like_counter': _comment.like_counter})
+    def delete(self, request, pk):
+        comment = get_object_or_404(Comment, pk=pk)
+        deleted, _ = CommentLike.objects.filter(
+            comment=comment,
+            author=request.user,
+        ).delete()
+        if deleted:
+            Comment.objects.filter(pk=pk).update(like_counter=F('like_counter') - 1)
+        comment.refresh_from_db(fields=['like_counter'])
+        return JsonResponse({'like_counter': comment.like_counter})

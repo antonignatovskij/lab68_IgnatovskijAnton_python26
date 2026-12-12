@@ -1,7 +1,7 @@
 from urllib.parse import urlencode
 
 from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
-from django.db.models import Q
+from django.db.models import F, Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404
 from django.urls import reverse, reverse_lazy
@@ -94,17 +94,18 @@ class ArticleDeleteView(PermissionRequiredMixin, DeleteView):
 
 
 class LikeView(LoginRequiredMixin, View):
-    def post(self, request, *args, **kwargs):
-        _article = get_object_or_404(Article, pk=kwargs['pk'])
-        Like.objects.create(author=request.user, article=_article)
-        _article.like_counter += 1
-        _article.save()
-        return JsonResponse({'like_counter': _article.like_counter})
+    def post(self, request, pk):
+        article = get_object_or_404(Article, pk=pk)
+        _, created = Like.objects.get_or_create(article=article, author=request.user)
+        if created:
+            Article.objects.filter(pk=pk).update(like_counter=F('like_counter') + 1)
+        article.refresh_from_db(fields=['like_counter'])
+        return JsonResponse({'like_counter': article.like_counter})
 
-    def delete(self, request, *args, **kwargs):
-        _article = get_object_or_404(Article, pk=kwargs['pk'])
-        _like = Like.objects.filter(author=request.user, article=_article)
-        _like.delete()
-        _article.like_counter -= 1
-        _article.save()
-        return JsonResponse({'like_counter': _article.like_counter})
+    def delete(self, request, pk):
+        article = get_object_or_404(Article, pk=pk)
+        deleted, _ = Like.objects.filter(article=article, author=request.user).delete()
+        if deleted:
+            Article.objects.filter(pk=pk).update(like_counter=F('like_counter') - 1)
+        article.refresh_from_db(fields=['like_counter'])
+        return JsonResponse({'like_counter': article.like_counter})
