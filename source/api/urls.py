@@ -1,13 +1,17 @@
 from django.urls import path
 from api.views import (
     ArticleMultipleView,
-    ArticleSingleView
+    ArticleSingleView,
+    CommentMultipleView,
+    CommentSingleView,
 )
 
 
 urlpatterns = [
     path('article/', ArticleMultipleView.as_view(), name='articles_multiple'),
-    path('article/<int:pk>/', ArticleSingleView.as_view(), name='article_single'),
+    path('article/<int:article_id>/', ArticleSingleView.as_view(), name='article_single'),
+    path('article/<int:article_id>/comment/', CommentMultipleView.as_view(), name='comment_multiple'),
+    path('article/<int:article_id>/comment/<int:comment_id>/', CommentSingleView.as_view(), name='comment_single'),
     # path('article/add/', ArticleCreateView.as_view(), name='article_create'),
     # path('article/<int:pk>/', ArticleView.as_view(), name='article_view'),
     # path('article/<int:pk>/update/', ArticleUpdateView.as_view(), name='article_update'),
