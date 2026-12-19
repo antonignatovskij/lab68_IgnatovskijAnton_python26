@@ -1,1 +1,1 @@
-from api.views.article_api_views import ArticlesView
+from api.views.article_api_views import ArticleMultipleView, ArticleSingleView
