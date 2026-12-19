@@ -1,0 +1,2 @@
+from api.serializers.article_serializers import ArticleSerializer
+from api.serializers.comment_serializers import CommentSerializer

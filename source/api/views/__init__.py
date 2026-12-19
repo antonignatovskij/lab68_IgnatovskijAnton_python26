@@ -1,0 +1,2 @@
+from api.views.article_api_views import ArticleMultipleView, ArticleSingleView
+from api.views.comment_api_views import CommentMultipleView, CommentSingleView
